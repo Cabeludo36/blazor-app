@@ -1,0 +1,59 @@
+﻿@page "/weather"
+@using Application.Features.WeatherForecast
+@using Domain
+@attribute [StreamRendering]
+
+@inject IWeatherForecastService weatherForecastService
+
+<PageTitle>Weather</PageTitle>
+
+<h1>Weather</h1>
+
+<button type="button" class="btn btn-primary" @onclick="GetForecastsAsync">Refresh</button>
+
+<p>This component demonstrates showing data.</p>
+
+@if (forecasts == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th aria-label="Temperature in Celsius">Temp. (C)</th>
+                <th aria-label="Temperature in Farenheit">Temp. (F)</th>
+                <th>Summary</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in forecasts)
+            {
+                <tr>
+                    <td>@forecast.Date.ToShortDateString()</td>
+                    <td>@forecast.TemperatureC</td>
+                    <td>@forecast.TemperatureF</td>
+                    <td>@forecast.Summary</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private WeatherForecastEntity[]? forecasts;
+
+    protected override async Task OnInitializedAsync()
+    {
+        forecasts = await weatherForecastService.GetForecastsAsync();
+    }
+
+    private async Task GetForecastsAsync()
+    {
+        forecasts = null; 
+        forecasts = await weatherForecastService.GetForecastsAsync();
+    }
+}
+    
