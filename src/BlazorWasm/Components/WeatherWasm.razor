@@ -53,6 +53,6 @@ else
     private async Task GetForecastsAsync()
     {
         forecasts = null; 
-        forecasts = await weatherForecastService.GetForecastsAsync();
+        forecasts = await weatherForecastService.GetForecastsApiAsync();
     }
 }
