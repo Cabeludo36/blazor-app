@@ -1,0 +1,32 @@
+@namespace BlazorWasm.Components
+@using BlazorWasm.Components.Input
+
+<input type="text" @bind-value="@inputValue" @oninput="OnInputValueChanged" placeholder="Enter text" class="form-control" />
+<span>@inputValue</span>
+
+<TextInput style="width: 10%;"
+    Value="@inputValue2" 
+    ValueChanged="OnInputValueChanged2"
+    Placeholder="teste"
+    BottoLeftText="teste"
+    BottoRightText="teste 2"
+    TopLeftText="teste"
+    TopRightText="teste 2"
+ />
+<span>@inputValue2</span>
+
+
+@code {
+    private string? inputValue;
+    private string? inputValue2;
+
+    private void OnInputValueChanged(ChangeEventArgs e)
+    {
+        inputValue = e.Value?.ToString();
+    }
+
+    private void OnInputValueChanged2(string args)
+    {
+        inputValue2 = args;
+    }
+}

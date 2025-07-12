@@ -1,0 +1,52 @@
+@namespace BlazorWasm.Components.Input
+
+<div @attributes="AdditionalAttributes">
+    <div class="display-distant">
+        <span>@TopLeftText</span>
+        <span>@TopRightText</span>
+    </div>
+    <input 
+        type="text" 
+        class="form-control" 
+        @bind="@Value" 
+        @oninput="OnInput" 
+        placeholder="@Placeholder" 
+    />
+    <div class="display-distant">
+        <span>@BottoLeftText</span>
+        <span>@BottoRightText</span>
+    </div>
+    
+</div>
+
+@code {
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public string? Placeholder { get; set; }
+
+    
+    [Parameter]
+    public string? BottoLeftText { get; set; }
+
+    [Parameter]
+    public string? BottoRightText { get; set; }
+    [Parameter]
+    public string? TopLeftText { get; set; }
+
+    [Parameter]
+    public string? TopRightText { get; set; }
+
+    [Parameter]
+    public EventCallback<string> ValueChanged { get; set; }
+    
+
+    private void OnInput(ChangeEventArgs e)
+    {
+        ValueChanged.InvokeAsync(e.Value?.ToString());
+    }
+}
