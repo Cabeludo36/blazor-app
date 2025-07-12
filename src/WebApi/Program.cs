@@ -28,9 +28,9 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.UseCors("AllowAllOrigins");
 }
 
+app.UseCors("AllowAllOrigins");
 app.UseHttpsRedirection();
 
 

@@ -1,0 +1,30 @@
+# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+
+services:
+  blazorui:
+    image: blazorui
+    build:
+      context: .
+      dockerfile: src/BlazorUI/Dockerfile
+      args:
+        - configuration=Debug
+    ports:
+      - 5261:5261
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - ~/.vsdbg:/remote_debugger:rw
+
+  webapi:
+    image: webapi
+    build:
+      context: .
+      dockerfile: src/WebApi/Dockerfile
+      args:
+        - configuration=Debug
+    ports:
+      - 5194:5194
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - ~/.vsdbg:/remote_debugger:rw
